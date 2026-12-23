@@ -459,6 +459,10 @@ export interface ItemSource {
   title: string
   /** URL of the original feed (its XML document, not its homepage). */
   url: string
+  /** Optional unique identifier of the original feed (Atom `<source><id>`). */
+  id?: string
+  /** Optional last-updated timestamp of the original feed (Atom `<source><updated>`). */
+  updated?: Date | string
 }
 
 export interface FeedItem {
