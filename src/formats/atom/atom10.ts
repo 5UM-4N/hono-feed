@@ -86,8 +86,16 @@ function atomEntry10(item: FeedItem, options: FeedOptions, base?: string): Node 
   if (item.content) ch.push(el('content', { type: 'html' }, item.content))
 
   if (item.source) {
+    const sourceChildren = [tag('title', item.source.title)]
+    if (item.source.id) {
+      sourceChildren.unshift(tag('id', item.source.id))
+    }
+    if (item.source.updated) {
+      sourceChildren.push(tag('updated', new Date(item.source.updated).toISOString()))
+    }
     const self = el('link', { rel: 'self', href: absolutize(item.source.url, base) })
-    ch.push(tag('source', [tag('title', item.source.title), self]))
+    sourceChildren.push(self)
+    ch.push(tag('source', sourceChildren))
   }
 
   ch.push(...atomPeople(item.author, item.contributors, 'uri', base))
